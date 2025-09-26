@@ -1,0 +1,252 @@
+/* @tailwindcss */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide horizontal scrollbar for navbar overflow area */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* MapTiler Custom Styles */
+.monastery-marker {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.monastery-marker:hover {
+  transform: scale(1.1);
+}
+
+.marker-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.marker-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.marker-label {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Cinematic Video Hero Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    --background: 222 84% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 84% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 84% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 280 100% 70%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 280 100% 85%;
+
+    --secondary: 210 40% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 45 100% 70%;
+    --accent-foreground: 222 84% 4%;
+    --accent-glow: 45 100% 85%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 280 100% 70%;
+
+    /* Cinematic Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(280 100% 70% / 0.1), hsl(45 100% 70% / 0.1));
+    --gradient-overlay: linear-gradient(180deg, hsl(222 84% 4% / 0.3), hsl(222 84% 4% / 0.7));
+    --gradient-text: linear-gradient(135deg, hsl(280 100% 85%), hsl(45 100% 85%));
+    
+    /* Cinematic Shadows */
+    --shadow-hero: 0 25px 50px -12px hsl(280 100% 70% / 0.25);
+    --shadow-glow: 0 0 50px hsl(280 100% 70% / 0.3);
+    --shadow-accent: 0 10px 30px hsl(45 100% 70% / 0.3);
+
+    /* Video Overlay Effects */
+    --video-overlay: hsl(222 84% 4% / 0.4);
+    --video-overlay-dark: hsl(222 84% 4% / 0.6);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 84% 2%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 84% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 84% 4%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 280 100% 75%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 280 100% 90%;
+
+    --secondary: 217 32% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 32% 12%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 45 100% 75%;
+    --accent-foreground: 222 84% 4%;
+    --accent-glow: 45 100% 90%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 32% 12%;
+    --input: 217 32% 12%;
+    --ring: 280 100% 75%;
+
+    /* Enhanced Dark Mode Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(280 100% 75% / 0.15), hsl(45 100% 75% / 0.15));
+    --gradient-overlay: linear-gradient(180deg, hsl(222 84% 2% / 0.2), hsl(222 84% 2% / 0.8));
+    --gradient-text: linear-gradient(135deg, hsl(280 100% 90%), hsl(45 100% 90%));
+    
+    --shadow-hero: 0 25px 50px -12px hsl(280 100% 75% / 0.3);
+    --shadow-glow: 0 0 60px hsl(280 100% 75% / 0.4);
+    --shadow-accent: 0 10px 30px hsl(45 100% 75% / 0.4);
+
+    --video-overlay: hsl(222 84% 2% / 0.3);
+    --video-overlay-dark: hsl(222 84% 2% / 0.7);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Enhanced animations for text shimmer and glow effects */
+  @keyframes text-shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  
+  /* Responsive fade-in animation */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Float animation for loading elements */
+  @keyframes float {
+    0%, 100% { 
+      transform: translate3d(0, 0px, 0) rotate(0deg); 
+    }
+    50% { 
+      transform: translate3d(0, -10px, 0) rotate(5deg); 
+    }
+  }
+
+  /* Performance optimized glow pulse */
+  @keyframes glow-pulse {
+    0%, 100% {
+      opacity: 0.5;
+      transform: scale3d(1, 1, 1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale3d(1.05, 1.05, 1);
+    }
+  }
+
+  /* Shimmer effect for loading states */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-text-shimmer {
+    animation: text-shimmer 3s ease-in-out infinite;
+  }
+  
+  .animate-glow-pulse {
+    animation: glow-pulse 4s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  /* GPU acceleration for better performance */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+    will-change: transform, opacity;
+  }
+
+  html, body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
